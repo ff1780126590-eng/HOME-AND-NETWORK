@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOME AND NETWORK — Private ISP & Partner Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Print styling for Money Receipt */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-receipt, #printable-receipt * {
+        visibility: visible;
+      }
+      #printable-receipt {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin: 0 !important;
+        padding: 20px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== 1. PRIVATE LOGIN SCREEN ==================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-gradient-to-r from-blue-700 to-indigo-800 p-6 text-white text-center">
+        <div class="w-14 h-14 bg-white/15 backdrop-blur rounded-2xl flex items-center justify-center mx-auto mb-3 border border-white/20">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+          </svg>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight">HOME AND NETWORK</h1>
+        <p class="text-blue-100 text-xs mt-1">Private ISP Billing, Stock & Partner Capital System</p>
+        <span class="inline-block mt-2 px-2.5 py-0.5 bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-medium rounded-full">
+          Authorized Access Only (2–3 Private Users)
+        </span>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">দ্রুত লগইন (১ ক্লিকে ইউজার বেছে নিন)</label>
+          <div class="grid grid-cols-1 gap-2.5">
+            <button type="button" onclick="quickLogin('Shohag')" class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/60 transition text-left group">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 font-bold flex items-center justify-center">S</div>
+                <div>
+                  <div class="font-bold text-slate-800 group-hover:text-blue-700">Shohag (মোঃ সোহাগ)</div>
+                  <div class="text-xs text-slate-500">50% Partner & Bill Collector</div>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition">Login →</span>
+            </button>
+
+            <button type="button" onclick="quickLogin('Hossain')" class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/60 transition text-left group">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">H</div>
+                <div>
+                  <div class="font-bold text-slate-800 group-hover:text-emerald-700">Hossain (হোসেন)</div>
+                  <div class="text-xs text-slate-500">50% Partner & Bill Collector</div>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg group-hover:bg-emerald-600 group-hover:text-white transition">Login →</span>
+            </button>
+
+            <button type="button" onclick="quickLogin('Admin')" class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/60 transition text-left group">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center">A</div>
+                <div>
+                  <div class="font-bold text-slate-800 group-hover:text-indigo-700">Operator / Admin (৩য় ইউজার)</div>
+                  <div class="text-xs text-slate-500">Billing & Stock Entry Operator</div>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg group-hover:bg-indigo-600 group-hover:text-white transition">Login →</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-4">
+          <form onsubmit="handleCustomLogin(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">অথবা PIN দিয়ে লগইন করুন (Default PIN: 1234)</label>
+              <div class="flex gap-2">
+                <select id="login-user-select" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="Shohag">Shohag</option>
+                  <option value="Hossain">Hossain</option>
+                  <option value="Admin">Admin</option>
+                </select>
+                <input id="login-pin" type="password" value="1234" placeholder="PIN" class="w-28 rounded-xl border border-slate-300 px-3 py-2 text-sm text-center font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-4 py-2 rounded-xl text-sm transition">Enter</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN PRIVATE APPLICATION ==================== -->
+  <div id="app-shell" class="hidden flex-1 flex flex-col">
+
+    <!-- Top Navigation & Month Switcher Bar -->
+    <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md no-print">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-extrabold text-white shadow">HN</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base sm:text-lg tracking-tight">HOME AND NETWORK</span>
+              <span class="hidden sm:inline-block text-[10px] uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full">Private</span>
+            </div>
+            <p class="text-[11px] text-slate-400">Logged in as: <strong id="header-user-name" class="text-white">Shohag</strong></p>
+          </div>
+        </div>
+
+        <!-- Month Switcher + New Month Button -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5">
+            <span class="text-xs text-slate-400 mr-1.5">মাস:</span>
+            <select id="month-selector" onchange="switchMonth(this.value)" class="bg-transparent text-white font-bold text-sm focus:outline-none cursor-pointer">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <button onclick="openNewMonthModal()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl shadow flex items-center gap-1.5 transition">
+            <span>+ নতুন মাস খুলুন</span>
+            <span id="next-month-badge" class="hidden md:inline bg-emerald-800/70 px-1.5 py-0.5 rounded text-[11px]">DEC 2026</span>
+          </button>
+
+          <button onclick="openCloudModal()" title="Cloud Sync & Backup" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-xl text-xs font-semibold shadow flex items-center gap-1.5 transition">
+            <span>☁️ Cloud Sync</span>
+            <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-300"></span>
+          </button>
+
+          <button onclick="logout()" title="Logout" class="bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white px-3 py-2 rounded-xl text-xs font-semibold transition">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Module Navigation Tabs -->
+      <nav class="bg-slate-800/90 border-t border-slate-700/80 overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center gap-1 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap">
+          <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="tab-btn px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+            <span>📊 ড্যাশবোর্ড ও ক্যাশ</span>
+          </button>
+          <button onclick="switchTab('billing')" id="tab-btn-billing" class="tab-btn px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+            <span>👥 কাস্টমার বিলিং</span>
+          </button>
+          <button onclick="switchTab('receipt')" id="tab-btn-receipt" class="tab-btn px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+            <span>🧾 মানি রিসিট</span>
+          </button>
+          <button onclick="switchTab('expenses')" id="tab-btn-expenses" class="tab-btn px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+            <span>💸 মাসিক খরচ</span>
+          </button>
+          <button onclick="switchTab('stock')" id="tab-btn-stock" class="tab-btn px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+            <span>📦 স্টক ইনভেন্টরি</span>
+          </button>
+          <button onclick="switchTab('capital')" id="tab-btn-capital" class="tab-btn px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+            <span>🤝 মূলধন ও পার্টনার</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+      <!-- ==================== TAB 1: DASHBOARD & COLLECTOR CASH ==================== -->
+      <section id="tab-dashboard" class="tab-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">ড্যাশবোর্ড ও লাইভ ক্যাশ রিপোর্ট — <span id="dash-month-title" class="text-blue-600">NOV 2026</span></h2>
+            <p class="text-xs text-slate-500">কাস্টমার পেমেন্ট, খরচ বা নতুন মাস আপডেট করলে নিচের সব হিসাব অটোমেটিক পরিবর্তিত হবে।</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openAddCustomerModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition">+ নতুন কাস্টমার</button>
+            <button onclick="resetAllData()" class="bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200 text-xs font-medium px-3 py-2 rounded-xl transition">Reset Demo</button>
+          </div>
+        </div>
+
+        <!-- Primary KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">মোট বিল (Total Bill)</div>
+            <div id="kpi-total-bill" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">৳0</div>
+            <div id="kpi-customer-count" class="text-[11px] text-slate-400 mt-1">মোট কাস্টমার: 0 জন</div>
+          </div>
+
+          <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200 shadow-sm">
+            <div class="text-xs font-semibold text-emerald-700">আদায় হয়েছে (Paid)</div>
+            <div id="kpi-total-paid" class="text-2xl font-extrabold text-emerald-700 mt-1 tabular-nums">৳0</div>
+            <div id="kpi-collection-rate" class="text-[11px] text-emerald-600 mt-1">কালেকশন রেট: 0%</div>
+          </div>
+
+          <div class="bg-rose-50/70 p-4 rounded-2xl border border-rose-200 shadow-sm">
+            <div class="text-xs font-semibold text-rose-700">মোট বকেয়া (Total Due)</div>
+            <div id="kpi-total-due" class="text-2xl font-extrabold text-rose-700 mt-1 tabular-nums">৳0</div>
+            <div id="kpi-due-count" class="text-[11px] text-rose-600 mt-1">বকেয়া কাস্টমার: 0 জন</div>
+          </div>
+
+          <div class="bg-blue-50/70 p-4 rounded-2xl border border-blue-200 shadow-sm">
+            <div class="text-xs font-semibold text-blue-700">সম্ভাব্য নেট প্রফিট (Net Profit)</div>
+            <div id="kpi-net-profit" class="text-2xl font-extrabold text-blue-700 mt-1 tabular-nums">৳0</div>
+            <div id="kpi-expense-summary" class="text-[11px] text-blue-600 mt-1">মোট খরচ: ৳0</div>
+          </div>
+        </div>
+
+        <!-- Site Breakdown + Collector Cash Tracker -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Site Breakdown -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-slate-800 text-base">সাইটভিত্তিক হিসাব (Site Breakdown)</h3>
+              <span class="text-xs text-slate-400">২টি জোন</span>
+            </div>
+
+            <div class="space-y-3" id="site-breakdown-cards">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Collector Cash Summary (Shohag & Hossain) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-slate-800 text-base">কালেক্টর ক্যাশ ট্র্যাকার (Collector Cash Summary)</h3>
+                <p class="text-xs text-slate-500">Shohag ও Hossain কার কাছে কত টাকা কালেকশন ও হাতে জমা আছে</p>
+              </div>
+              <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Live Auto-Sync</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-y border-slate-200">
+                    <th class="py-2.5 px-3">কালেক্টর</th>
+                    <th class="py-2.5 px-3 text-right">Godawon</th>
+                    <th class="py-2.5 px-3 text-right">B Block</th>
+                    <th class="py-2.5 px-3 text-right">মোট আদায়</th>
+                    <th class="py-2.5 px-3 text-right">খরচ প্রদান</th>
+                    <th class="py-2.5 px-3 text-right">হাতে ক্যাশ (Reserve)</th>
+                  </tr>
+                </thead>
+                <tbody id="collector-summary-tbody" class="divide-y divide-slate-100 tabular-nums">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: CUSTOMER BILLING ==================== -->
+      <section id="tab-billing" class="tab-section hidden space-y-4">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">কাস্টমার বিলিং তালিকা — <span id="billing-month-label" class="text-blue-600">NOV 2026</span></h2>
+              <p class="text-xs text-slate-500">সবুজ = Paid | হলুদ = Partial | লাল = Unpaid। যেকোনো কাস্টমারের বিল আপডেট বা রিসিট তৈরি করুন।</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openAddCustomerModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition">+ নতুন কাস্টমার যোগ করুন</button>
+            </div>
+          </div>
+
+          <!-- Filters Bar -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-5">
+              <input id="billing-search" oninput="renderBillingTable()" type="text" placeholder="🔍 আইডি, নাম, ইউজারনেম বা মোবাইল নম্বর দিয়ে খুঁজুন..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div class="sm:col-span-3">
+              <select id="billing-site-filter" onchange="renderBillingTable()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="ALL">সব সাইট (All Sites)</option>
+                <option value="Godawon Bazar">Godawon Bazar</option>
+                <option value="B Block">B Block</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4 flex items-center gap-1.5 overflow-x-auto">
+              <button onclick="setBillingStatusFilter('ALL')" id="st-filter-ALL" class="st-filter-btn flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold border transition">সব</button>
+              <button onclick="setBillingStatusFilter('Paid')" id="st-filter-Paid" class="st-filter-btn flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold border transition">Paid</button>
+              <button onclick="setBillingStatusFilter('Partial')" id="st-filter-Partial" class="st-filter-btn flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold border transition">Partial</button>
+              <button onclick="setBillingStatusFilter('Unpaid')" id="st-filter-Unpaid" class="st-filter-btn flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold border transition">Unpaid</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Billing Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                  <th class="py-3 px-3">ID & Site</th>
+                  <th class="py-3 px-3">কাস্টমার ও ঠিকানা</th>
+                  <th class="py-3 px-3">মোবাইল / ইউজার</th>
+                  <th class="py-3 px-3 text-right">পূর্বের বকেয়া</th>
+                  <th class="py-3 px-3 text-right">মাসিক বিল</th>
+                  <th class="py-3 px-3 text-right">মোট বিল</th>
+                  <th class="py-3 px-3 text-right">আদায়</th>
+                  <th class="py-3 px-3 text-right">বর্তমান বকেয়া</th>
+                  <th class="py-3 px-3 text-center">স্ট্যাটাস</th>
+                  <th class="py-3 px-3">কালেক্টর / মাধ্যম</th>
+                  <th class="py-3 px-3 text-right">অ্যাকশন</th>
+                </tr>
+              </thead>
+              <tbody id="billing-tbody" class="divide-y divide-slate-100 tabular-nums">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: MONEY RECEIPT GENERATOR ==================== -->
+      <section id="tab-receipt" class="tab-section hidden space-y-5">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
+          <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">সাইট বেছে নিন</label>
+              <select id="receipt-site-select" onchange="populateReceiptCustomers()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="Godawon Bazar">Godawon Bazar</option>
+                <option value="B Block">B Block</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">কাস্টমার বেছে নিন</label>
+              <select id="receipt-customer-select" onchange="renderReceiptPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-2 md:pt-5">
+            <button onclick="copyReceiptSummary()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow flex items-center gap-1.5 transition">
+              <span>📋 Copy Summary</span>
+            </button>
+            <button onclick="downloadReceiptText()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow flex items-center gap-1.5 transition">
+              <span>⬇️ Download</span>
+            </button>
+            <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow flex items-center gap-2 transition">
+              <span>🖨️ Print / PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable Official Money Receipt -->
+        <div id="printable-receipt" class="max-w-2xl mx-auto bg-white rounded-2xl border-2 border-slate-300 shadow-lg p-6 sm:p-8 space-y-5">
+          <div class="text-center border-b-2 border-slate-800 pb-4">
+            <h2 class="text-2xl font-extrabold tracking-wide text-slate-900">HOME AND NETWORK</h2>
+            <p class="text-xs font-semibold text-blue-700 uppercase tracking-widest mt-0.5">High-Speed Broadband ISP</p>
+            <p class="text-xs text-slate-500 mt-1">Email: mohammadshohag.0025@gmail.com | Mobile: +8801335359787 | +8801828447120</p>
+            <div class="inline-block mt-3 px-4 py-1 bg-slate-900 text-white text-xs font-bold uppercase tracking-widest rounded-full">
+              MONEY RECEIPT
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 text-xs sm:text-sm bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <div>
+              <span class="text-slate-500">Receipt No:</span>
+              <strong id="rcp-inv-no" class="text-slate-900 ml-1">INV-1001</strong>
+            </div>
+            <div class="text-right">
+              <span class="text-slate-500">Billing Month:</span>
+              <strong id="rcp-month" class="text-blue-700 ml-1">NOV 2026</strong>
+            </div>
+            <div>
+              <span class="text-slate-500">Date:</span>
+              <strong id="rcp-date" class="text-slate-900 ml-1">2026-11-27</strong>
+            </div>
+            <div class="text-right">
+              <span class="text-slate-500">Customer ID:</span>
+              <strong id="rcp-cust-id" class="text-slate-900 ml-1">1</strong>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-sm border border-slate-200 rounded-xl p-4">
+            <div class="flex justify-between py-1 border-b border-slate-100">
+              <span class="text-slate-500">Customer Name:</span>
+              <strong id="rcp-name" class="text-slate-900">-</strong>
+            </div>
+            <div class="flex justify-between py-1 border-b border-slate-100">
+              <span class="text-slate-500">Mobile & Username:</span>
+              <span id="rcp-contact" class="font-medium text-slate-800">-</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="text-slate-500">Address / Zone:</span>
+              <span id="rcp-address" class="font-medium text-slate-800">-</span>
+            </div>
+          </div>
+
+          <table class="w-full text-sm border border-slate-300 rounded-xl overflow-hidden tabular-nums">
+            <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
+              <tr>
+                <th class="py-2.5 px-4 text-left border-b border-slate-300">Description</th>
+                <th class="py-2.5 px-4 text-right border-b border-slate-300">Amount (BDT)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-2.5 px-4">Previous Month Due</td>
+                <td id="rcp-prev-due" class="py-2.5 px-4 text-right font-medium">৳0.00</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4">Current Month Internet Bill</td>
+                <td id="rcp-curr-bill" class="py-2.5 px-4 text-right font-medium">৳0.00</td>
+              </tr>
+              <tr class="bg-slate-50 font-bold">
+                <td class="py-2.5 px-4">Total Payable Amount</td>
+                <td id="rcp-total-payable" class="py-2.5 px-4 text-right">৳0.00</td>
+              </tr>
+              <tr class="bg-emerald-50 text-emerald-800 font-bold">
+                <td class="py-2.5 px-4">Paid Amount</td>
+                <td id="rcp-paid" class="py-2.5 px-4 text-right">৳0.00</td>
+              </tr>
+              <tr class="bg-rose-50 text-rose-800 font-bold">
+                <td class="py-2.5 px-4">Balance Due</td>
+                <td id="rcp-balance-due" class="py-2.5 px-4 text-right">৳0.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid grid-cols-2 gap-4 text-xs pt-2">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div class="text-slate-500">Payment Method: <strong id="rcp-method" class="text-slate-900">Cash</strong></div>
+              <div class="text-slate-500 mt-1">Status: <strong id="rcp-status" class="text-emerald-700">Paid</strong></div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-right">
+              <div class="text-slate-500">Collected By: <strong id="rcp-collector" class="text-slate-900">Shohag</strong></div>
+              <div class="text-slate-400 mt-2 italic">Authorized Signature</div>
+            </div>
+          </div>
+
+          <p class="text-center text-xs text-slate-400 pt-2 border-t border-slate-100">
+            Thank you for choosing HOME AND NETWORK!
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: MONTHLY EXPENSES ==================== -->
+      <section id="tab-expenses" class="tab-section hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Add Expense Form -->
+          <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit space-y-4">
+            <h3 class="font-bold text-slate-900 text-base">+ নতুন খরচ যোগ করুন (<span id="exp-form-month">NOV 2026</span>)</h3>
+            <form onsubmit="addExpense(event)" class="space-y-3 text-sm">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">তারিখ</label>
+                <input id="exp-date" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">খরচের খাত (Category)</label>
+                <select id="exp-category" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white">
+                  <option value="Internet Bandwidth">Internet Bandwidth (ব্যান্ডউইথ বিল)</option>
+                  <option value="Technician / Maintenance">Technician / Maintenance (টেকনিশিয়ান)</option>
+                  <option value="Equipment & Cable">Equipment & Cable (মালামাল/তার)</option>
+                  <option value="Food & Transport">Food & Transport (নাস্তা ও গাড়ি ভাড়া)</option>
+                  <option value="Electricity & Rent">Electricity & Rent (বিদ্যুৎ/ভাড়া)</option>
+                  <option value="Other Expense">Other Expense (অন্যান্য খরচ)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">বিবরণ (Description)</label>
+                <input id="exp-desc" type="text" required placeholder="যেমন: টেকনিশিয়ান কাজী বিল বা নাস্তা" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">টাকার পরিমাণ (৳)</label>
+                  <input id="exp-amount" type="number" min="1" required placeholder="500" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">খরচ প্রদানকারী</label>
+                  <select id="exp-by" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white">
+                    <option value="Shohag">Shohag</option>
+                    <option value="Hossain">Hossain</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2.5 rounded-xl shadow-sm transition">
+                খরচ সেভ করুন
+              </button>
+            </form>
+          </div>
+
+          <!-- Expense List Table -->
+          <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-bold text-slate-900">মাসিক খরচের তালিকা</h3>
+              <span id="exp-total-badge" class="bg-rose-100 text-rose-800 text-xs font-bold px-3 py-1 rounded-full tabular-nums">মোট: ৳0</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                    <th class="py-3 px-3">তারিখ</th>
+                    <th class="py-3 px-3">খাত</th>
+                    <th class="py-3 px-3">বিবরণ</th>
+                    <th class="py-3 px-3">প্রদানকারী</th>
+                    <th class="py-3 px-3 text-right">পরিমাণ (৳)</th>
+                    <th class="py-3 px-3 text-center">মুছুন</th>
+                  </tr>
+                </thead>
+                <tbody id="expenses-tbody" class="divide-y divide-slate-100 tabular-nums">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: STOCK INVENTORY (STOCK.xlsx) ==================== -->
+      <section id="tab-stock" class="tab-section hidden space-y-5">
+        <!-- Stock KPIs -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium">মোট স্টক আইটেম (Unique Items)</div>
+            <div id="stk-kpi-items" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">12 টি</div>
+          </div>
+          <div class="bg-blue-50/70 p-4 rounded-2xl border border-blue-200 shadow-sm">
+            <div class="text-xs text-blue-700 font-semibold">মোট স্টক মূল্য (Inventory Value)</div>
+            <div id="stk-kpi-value" class="text-2xl font-extrabold text-blue-800 mt-1 tabular-nums">৳0</div>
+          </div>
+          <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 shadow-sm">
+            <div class="text-xs text-amber-800 font-semibold">লো স্টক / স্টক শেষ সতর্কতা</div>
+            <div id="stk-kpi-alerts" class="text-2xl font-extrabold text-rose-600 mt-1 tabular-nums">0 টি আইটেম</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Stock In / Out Entry Form -->
+          <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit space-y-4">
+            <h3 class="font-bold text-slate-900 text-base">+ স্টক ইন / আউট এন্ট্রি (Stock Log)</h3>
+            <form onsubmit="addStockTransaction(event)" class="space-y-3 text-sm">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">আইটেম নির্বাচন করুন</label>
+                <select id="stk-item-select" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white">
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">ধরন (Type)</label>
+                  <select id="stk-type" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white">
+                    <option value="IN">Stock IN (ক্রয়/জমা)</option>
+                    <option value="OUT">Stock OUT (ব্যবহার/বিক্রি)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-600 mb-1">পরিমাণ (Qty)</label>
+                  <input id="stk-qty" type="number" min="1" required placeholder="1" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">কারণ / কাস্টমার / রিমার্কস</label>
+                <input id="stk-note" type="text" required placeholder="যেমন: নতুন কানেকশন ID-86 অথবা ক্রয়" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl shadow-sm transition">
+                স্টক আপডেট করুন
+              </button>
+            </form>
+          </div>
+
+          <!-- Master Stock Summary Table -->
+          <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-200">
+              <h3 class="font-bold text-slate-900">মাস্টার স্টক সামারি (Master Stock Summary)</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                    <th class="py-2.5 px-3">Code</th>
+                    <th class="py-2.5 px-3">আইটেমের নাম</th>
+                    <th class="py-2.5 px-3 text-right">Opening</th>
+                    <th class="py-2.5 px-3 text-right">In</th>
+                    <th class="py-2.5 px-3 text-right">Out</th>
+                    <th class="py-2.5 px-3 text-right">বর্তমান স্টক</th>
+                    <th class="py-2.5 px-3 text-right">দর (৳)</th>
+                    <th class="py-2.5 px-3 text-right">মোট মূল্য</th>
+                    <th class="py-2.5 px-3 text-center">স্ট্যাটাস</th>
+                  </tr>
+                </thead>
+                <tbody id="stock-master-tbody" class="divide-y divide-slate-100 tabular-nums">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Stock Transaction Log -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-slate-200">
+            <h3 class="font-bold text-slate-900">সাম্প্রতিক স্টক ইন-আউট লগ (Daily Stock Log)</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                  <th class="py-2.5 px-3">তারিখ</th>
+                  <th class="py-2.5 px-3">Code</th>
+                  <th class="py-2.5 px-3">আইটেম</th>
+                  <th class="py-2.5 px-3 text-center">ধরন</th>
+                  <th class="py-2.5 px-3 text-right">পরিমাণ</th>
+                  <th class="py-2.5 px-3">বিবরণ / রিমার্কস</th>
+                </tr>
+              </thead>
+              <tbody id="stock-log-tbody" class="divide-y divide-slate-100 tabular-nums">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: PARTNER CAPITAL ACCOUNT (CAPITAL.xlsx) ==================== -->
+      <section id="tab-capital" class="tab-section hidden space-y-5">
+        <!-- Pre-Nov Fixed Capital Summary Banner -->
+        <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white p-5 rounded-2xl shadow-md">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2.5 py-0.5 rounded-full">50% / 50% Equal Partnership</span>
+              <h2 class="text-lg sm:text-xl font-bold mt-2">পার্টনার ক্যাপিটাল অ্যাকাউন্ট — Hossain & Shohag</h2>
+              <p class="text-xs text-slate-300 mt-0.5">শুরুর মূলধন (৳৩,৬০,০০০) + সেটআপ ও মার্চ–অক্টোবর যন্ত্রপাতি ও নিট লাভ মিলিয়ে অক্টোবর সমাপনী মূলধন ৳৫,৩৯,৫২০ (প্রত্যেকে ৳২,৬৯,৭৬০)</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl px-4 py-3 text-right shrink-0">
+              <div class="text-xs text-slate-300">অক্টোবর সমাপনী মূলধন</div>
+              <div class="text-2xl font-extrabold text-emerald-400 tabular-nums">৳5,39,520</div>
+              <div class="text-[11px] text-slate-300">Hossain: ৳2,69,760 | Shohag: ৳2,69,760</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Partner Capital & Cash Position Tables -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Capital Growth & Reinvestment -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <h3 class="font-bold text-slate-900 text-base">চলতি মূলধন ও লাভ পুনঃবিনিয়োগ (Nov 2026+)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-y border-slate-200">
+                    <th class="py-2 px-2.5">পার্টনার</th>
+                    <th class="py-2 px-2.5 text-right">Opening</th>
+                    <th class="py-2 px-2.5 text-right">New Cap</th>
+                    <th class="py-2 px-2.5 text-right">50% Profit</th>
+                    <th class="py-2 px-2.5 text-right">Withdrawn</th>
+                    <th class="py-2 px-2.5 text-right">Closing Cap</th>
+                  </tr>
+                </thead>
+                <tbody id="partner-cap-tbody" class="divide-y divide-slate-100 tabular-nums">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Partner Cash & Asset Position -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <h3 class="font-bold text-slate-900 text-base">পার্টনার ক্যাশ ও অ্যাসেট পজিশন</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-y border-slate-200">
+                    <th class="py-2 px-2.5">পার্টনার</th>
+                    <th class="py-2 px-2.5 text-right">Bill+Cap In</th>
+                    <th class="py-2 px-2.5 text-right">Transfer</th>
+                    <th class="py-2 px-2.5 text-right">Equip/Exp</th>
+                    <th class="py-2 px-2.5 text-right">Withdrawn</th>
+                    <th class="py-2 px-2.5 text-right">Net Cash</th>
+                  </tr>
+                </thead>
+                <tbody id="partner-cash-tbody" class="divide-y divide-slate-100 tabular-nums">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Capital Transaction + Log -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit space-y-4">
+            <h3 class="font-bold text-slate-900 text-base">+ ক্যাপিটাল / পার্টনার লেনদেন যোগ করুন</h3>
+            <form onsubmit="addCapitalTransaction(event)" class="space-y-3 text-sm">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">তারিখ</label>
+                <input id="cap-date" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">পার্টনার</label>
+                <select id="cap-partner" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white">
+                  <option value="Hossain">Hossain</option>
+                  <option value="Shohag">Shohag</option>
+                  <option value="Both (50/50)">Both (50/50)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">লেনদেনের ধরন (Type)</label>
+                <select id="cap-type" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white">
+                  <option value="Equipment/Stock">Equipment/Stock (মালামাল/যন্ত্রপাতি ক্রয়)</option>
+                  <option value="Profit Withdrawal">Profit Withdrawal (লাভ উত্তোলন)</option>
+                  <option value="Cash Transfer">Cash Transfer (পার্টনার ক্যাশ ট্রান্সফার)</option>
+                  <option value="Capital In">Capital In (নতুন মূলধন জমা)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">টাকার পরিমাণ (৳)</label>
+                <input id="cap-amount" type="number" min="1" required placeholder="2000" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">বিবরণ / নোট</label>
+                <input id="cap-note" type="text" required placeholder="যেমন: 4F Optical Fiber বা লাভ উত্তোলন" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl shadow-sm transition">
+                লেনদেন সেভ করুন
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-200">
+              <h3 class="font-bold text-slate-900">পার্টনার ক্যাপিটাল ট্রানজেকশন লগ (Transaction Log)</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                    <th class="py-2.5 px-3">তারিখ</th>
+                    <th class="py-2.5 px-3">পার্টনার</th>
+                    <th class="py-2.5 px-3">ধরন</th>
+                    <th class="py-2.5 px-3 text-right">পরিমাণ (৳)</th>
+                    <th class="py-2.5 px-3">বিবরণ</th>
+                  </tr>
+                </thead>
+                <tbody id="capital-log-tbody" class="divide-y divide-slate-100 tabular-nums">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAL 1: UPDATE CUSTOMER PAYMENT ==================== -->
+  <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-200">
+              <h3 class="font-bold text-slate-900">পার্টনার ক্যাপিটাল ট্রানজেকশন লগ (Transaction Log)</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                    <th class="py-2.5 px-3">তারিখ</th>
+                    <th class="py-2.5 px-3">পার্টনার</th>
+                    <th class="py-2.5 px-3">ধরন</th>
+                    <th class="py-2.5 px-3 text-right">পরিমাণ (৳)</th>
+                    <th class="py-2.5 px-3">বিবরণ</th>
+                  </tr>
+                </thead>
+                <tbody id="capital-log-tbody" class="divide-y divide-slate-100 tabular-nums">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Summary Across All Months (NOV 2026, DEC 2026, ...) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900">মাসিক আয়, খরচ ও নিট লাভ সামারি (Monthly Summary)</h3>
+              <p class="text-xs text-slate-500">নতুন মাস খুললে বা চলতি মাসের হিসাব আপডেট হলে এখানে সব মাসের সামারি দেখা যায়</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                  <th class="py-2.5 px-3">মাস</th>
+                  <th class="py-2.5 px-3 text-right">মোট বিল</th>
+                  <th class="py-2.5 px-3 text-right">আদায় (Revenue)</th>
+                  <th class="py-2.5 px-3 text-right">বকেয়া (Due)</th>
+                  <th class="py-2.5 px-3 text-right">মোট খরচ</th>
+                  <th class="py-2.5 px-3 text-right">নিট লাভ</th>
+                  <th class="py-2.5 px-3 text-right">৫০% শেয়ার (প্রত্যেকে)</th>
+                </tr>
+              </thead>
+              <tbody id="monthly-summary-tbody" class="divide-y divide-slate-100 tabular-nums">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAL 4: CLOUD SYNC & JSON BACKUP ==================== -->
+  <div id="cloud-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">☁️ Cloud Sync & Data Backup</h3>
+          <p id="cloud-mode-label" class="text-xs text-slate-500">Current Mode: Local Browser Storage</p>
+        </div>
+        <button onclick="closeCloudModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 text-indigo-950 space-y-2">
+          <div class="font-bold">২–৩ জন একসাথে লাইভ ক্লাউড সিঙ্ক (Firebase Firestore):</div>
+          <p class="text-xs text-indigo-800">আপনার Firebase প্রজেক্টের Config JSON নিচে পেস্ট করে Connect চাপলে সব ডেটা ক্লাউডে সিঙ্ক হবে।</p>
+          <textarea id="firebase-config-input" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full rounded-xl border border-indigo-300 bg-white p-2.5 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="connectFirebaseCloud()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-3.5 py-2 rounded-xl text-xs transition">Connect & Sync Cloud</button>
+            <button type="button" onclick="disconnectFirebaseCloud()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold px-3 py-2 rounded-xl text-xs transition">Use Local Only</button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+          <div class="font-bold text-slate-800">JSON ব্যাকআপ ও রিস্টোর (Offline / File Backup):</div>
+          <p class="text-xs text-slate-500">পুরো ডেটার ব্যাকআপ ফাইল ডাউনলোড করুন অথবা আগে সংরক্ষিত JSON ফাইল ইমপোর্ট করুন।</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="exportJsonBackup()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 rounded-xl text-xs transition">⬇️ Export JSON Backup</button>
+            <label class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold px-3.5 py-2 rounded-xl text-xs cursor-pointer transition">
+              ⬆️ Import JSON
+              <input type="file" accept=".json,application/json" onchange="importJsonBackup(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: ADD NEW CUSTOMER ==================== -->
+  <div id="add-cust-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-slate-900 text-lg">+ নতুন কাস্টমার যোগ করুন</h3>
+        <button onclick="closeAddCustomerModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+
+      <form onsubmit="saveNewCustomer(event)" class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">সাইট (Site)</label>
+            <select id="nc-site" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white">
+              <option value="Godawon Bazar">Godawon Bazar</option>
+              <option value="B Block">B Block</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">মাসিক বিল (৳)</label>
+            <input id="nc-bill" type="number" value="600" min="0" required class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">কাস্টমারের নাম</label>
+          <input id="nc-name" type="text" required placeholder="যেমন: Md. Rahim" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">মোবাইল নম্বর</label>
+            <input id="nc-phone" type="text" placeholder="018XXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">PPPoE ইউজারনেম</label>
+            <input id="nc-username" type="text" placeholder="rahim123" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">ঠিকানা (Address)</label>
+          <input id="nc-address" type="text" required placeholder="যেমন: Godawon Bazar বা B Block" class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddCustomerModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 font-medium">বাতিল</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow">কাস্টমার যোগ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'home_and_network_isp_v1';
+    const MONTH_NAMES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+    // ==================== INITIAL DATA FROM USER'S 3 EXCEL FILES ====================
+    function getInitialSeedData() {
+      // 85 Customers from Godawon Bazar (NOV 2026 NETWORK@HOME.xlsx)
+      const godawonRaw = [
+        [1,"2026-03-01","Akramul","1859891668","akramul12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-11",""],
+        [2,"2026-03-01","Sahabuddin","1815636863","saha12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-14",""],
+        [3,"2026-03-01","Mostak","1852390302","mostak12","Majar gate",0,500,500,"Shohag","Cash","2026-11-11",""],
+        [4,"2026-03-01","Ibrahim","1851042159","ibrahim12","Majar gate",0,600,600,"Shohag","Cash","2026-11-05",""],
+        [5,"2026-03-01","Jahedul","1836776105","jahedul12","Majar gate",0,600,600,"Shohag","bKash","2026-11-04",""],
+        [6,"2026-03-01","Sadek","1840310946","sadek12","Jele para",0,600,600,"Shohag","Cash","2026-11-15",""],
+        [7,"2026-03-01","Foysal","1837357882","foysal12","Majar gate",0,600,600,"Shohag","bKash","2026-11-12",""],
+        [8,"2026-03-01","Rashed","1876216521","rashed12","Jele para",0,600,0,"","","",""],
+        [9,"2026-03-01","Irfan","1879484218","irfan12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-15",""],
+        [10,"2026-03-01","Riyad","1888687895","riyad12","Chalkpara",0,600,600,"Shohag","Cash","2026-11-11",""],
+        [11,"2026-03-01","Naim","1836415451","naim12","Jele para",0,600,600,"Shohag","Cash","2026-11-14",""],
+        [12,"2026-03-01","Shahaadat","1879909446","shahadat12","Majar gate",0,600,600,"Shohag","Cash","2026-11-11",""],
+        [13,"2026-03-01","Sakib","1822976054","sakib12","Godawon Bazar",0,600,600,"Shohag","bKash","2026-11-05",""],
+        [14,"2026-03-01","Sohel","1876216521","sohel12","Jele para",0,600,600,"Shohag","Cash","2026-11-12",""],
+        [15,"2026-03-01","Azim","1849983804","azim12","Chalkpara",0,600,600,"Shohag","Cash","2026-11-06",""],
+        [16,"2026-03-01","Hasan","1842316700","hasan12","Kazi Bari",0,500,500,"Shohag","Cash","2026-11-15",""],
+        [17,"2026-03-01","Babul","1879233460","babul12","Kazi Bari",0,500,500,"Shohag","Cash","2026-11-05",""],
+        [18,"2026-03-01","Rubel","1882405609","rubel12","Jele para",0,600,600,"Shohag","Cash","2026-11-05",""],
+        [19,"2026-03-01","Nuru","1822215623","nuru12","Jele para",0,500,500,"Shohag","Cash","2026-11-06",""],
+        [20,"2026-03-01","Emon","1857511424","emon12","Jele para",0,500,500,"Shohag","Cash","2026-11-10",""],
+        [21,"2026-03-01","Jafar","1824910190","jafar12","Jele para",0,500,0,"","","",""],
+        [22,"2026-03-01","Raju","1845692623","raju12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-06",""],
+        [23,"2026-03-01","Arif","1829276105","arif12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-15",""],
+        [24,"2026-03-01","Saju","1885059217","saju12","Majar gate",0,600,600,"Shohag","bKash","2026-11-14",""],
+        [25,"2026-03-01","Nasir","1836776105","nasir12","Majar gate",0,600,0,"","","",""],
+        [26,"2026-03-01","Kalu","1876216521","kalu12","Jele para",0,600,600,"Shohag","Cash","2026-11-11",""],
+        [27,"2026-03-01","Kamal","1836415451","kamal12","Jele para",0,600,600,"Shohag","Cash","2026-11-14",""],
+        [28,"2026-03-01","Belal","1851042159","belal12","Majar gate",0,600,600,"Shohag","Cash","2026-11-05",""],
+        [29,"2026-03-01","Monir","1849983804","monir12","Chalkpara",0,600,600,"Shohag","Cash","2026-11-15",""],
+        [30,"2026-03-01","Jahangir","1882405609","jahangir12","Jele para",0,600,600,"Shohag","Cash","2026-11-06",""],
+        [31,"2026-03-01","Sumon","1857511424","sumon12","Jele para",0,600,0,"","","",""],
+        [32,"2026-03-01","Jamal","1879909446","jamal12","Majar gate",0,600,600,"Shohag","Cash","2026-11-10",""],
+        [33,"2026-03-01","Faruk","1815636863","faruk12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-12",""],
+        [34,"2026-03-01","Mamun","1822976054","mamun12","Godawon Bazar",0,600,600,"Shohag","bKash","2026-11-06",""],
+        [35,"2026-03-01","alamgir","1840310946","alamgir12","Jele para",0,600,600,"Shohag","Cash","2026-11-11",""],
+        [36,"2026-03-01","Habib","1837357882","habib12","Majar gate",0,600,0,"","","",""],
+        [37,"2026-03-01","Delowar","1859891668","delowar12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-15",""],
+        [38,"2026-03-01","Mizan","1842316700","mizan12","Kazi Bari",0,500,500,"Shohag","Cash","2026-11-05",""],
+        [39,"2026-03-01","Selim","1879233460","selim12","Kazi Bari",0,500,500,"Shohag","Cash","2026-11-14",""],
+        [40,"2026-03-01","Shofiq","1822215623","shofiq12","Jele para",0,500,500,"Shohag","Cash","2026-11-12",""],
+        [41,"2026-03-01","Kawsar","1852390302","kawsar12","Majar gate",0,500,0,"","","",""],
+        [42,"2026-03-01","Roni","1879484218","roni12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-05",""],
+        [43,"2026-03-01","Morshed","1888687895","morshed12","Chalkpara",0,600,600,"Shohag","Cash","2026-11-11",""],
+        [44,"2026-03-01","Tarek","1845692623","tarek12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-15",""],
+        [45,"2026-03-01","Parvez","1829276105","parvez12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-06",""],
+        [46,"2026-03-01","Shakil","1885059217","shakil12","Majar gate",0,600,600,"Shohag","bKash","2026-11-10",""],
+        [47,"2026-03-01","Maruf","1824910190","maruf12","Jele para",0,600,0,"","","",""],
+        [48,"2026-03-01","Saiful","1851042159","saiful12","Majar gate",0,600,600,"Shohag","Cash","2026-11-14",""],
+        [49,"2026-03-01","Kabir","1836776105","kabir12","Majar gate",0,600,600,"Shohag","Cash","2026-11-12",""],
+        [50,"2026-03-01","Lokman","1876216521","lokman12","Jele para",0,600,600,"Shohag","Cash","2026-11-05",""],
+        [51,"2026-03-01","Nazrul","1836415451","nazrul12","Jele para",0,600,600,"Shohag","Cash","2026-11-11",""],
+        [52,"2026-03-01","Harun","1849983804","harun12","Chalkpara",0,600,0,"","","",""],
+        [53,"2026-03-01","Billal","1882405609","billal12","Jele para",0,600,600,"Shohag","Cash","2026-11-15",""],
+        [54,"2026-03-01","Jasim","1857511424","jasim12","Jele para",0,600,600,"Shohag","Cash","2026-11-06",""],
+        [55,"2026-03-01","Anwar","1879909446","anwar12","Majar gate",0,600,600,"Shohag","Cash","2026-11-10",""],
+        [56,"2026-03-01","Rafiq","1815636863","rafiq12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-14",""],
+        [57,"2026-03-01","Helal","1822976054","helal12","Godawon Bazar",0,600,0,"","","",""],
+        [58,"2026-03-01","Nurul","1840310946","nurul12","Jele para",0,600,600,"Shohag","Cash","2026-11-12",""],
+        [59,"2026-03-01","Ismail","1837357882","ismail12","Majar gate",0,600,600,"Shohag","bKash","2026-11-05",""],
+        [60,"2026-03-01","Masud","1859891668","masud12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-11",""],
+        [61,"2026-03-01","Jahir","1842316700","jahir12","Kazi Bari",0,500,500,"Shohag","Cash","2026-11-15",""],
+        [62,"2026-03-01","Mannan","1879233460","mannan12","Kazi Bari",0,500,0,"","","",""],
+        [63,"2026-03-01","Siddik","1822215623","siddik12","Jele para",0,500,500,"Shohag","Cash","2026-11-06",""],
+        [64,"2026-03-01","Yusuf","1852390302","yusuf12","Majar gate",0,500,500,"Shohag","Cash","2026-11-10",""],
+        [65,"2026-03-01","Azad","1879484218","azad12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-14",""],
+        [66,"2026-03-01","Kalam","1888687895","kalam12","Chalkpara",0,600,600,"Shohag","Cash","2026-11-12",""],
+        [67,"2026-03-01","Mostafa","1845692623","mostafa12","Godawon Bazar",0,600,0,"","","",""],
+        [68,"2026-03-01","Baten","1829276105","baten12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-05",""],
+        [69,"2026-03-01","Gias","1885059217","gias12","Majar gate",0,600,600,"Shohag","bKash","2026-11-11",""],
+        [70,"2026-03-01","Shamsul","1824910190","shamsul12","Jele para",0,600,600,"Shohag","Cash","2026-11-15",""],
+        [71,"2026-03-01","Mofiz","1851042159","mofiz12","Majar gate",0,600,600,"Shohag","Cash","2026-11-06",""],
+        [72,"2026-03-01","Taher","1836776105","taher12","Majar gate",0,600,0,"","","",""],
+        [73,"2026-03-01","Kashem","1876216521","kashem12","Jele para",0,600,600,"Shohag","Cash","2026-11-10",""],
+        [74,"2026-03-01","Halim","1836415451","halim12","Jele para",0,600,600,"Shohag","Cash","2026-11-14",""],
+        [75,"2026-03-01","Momin","1849983804","momin12","Chalkpara",0,600,600,"Shohag","Cash","2026-11-12",""],
+        [76,"2026-03-01","Zia","1882405609","zia12","Jele para",0,600,600,"Shohag","Cash","2026-11-05",""],
+        [77,"2026-03-01","Litton","1857511424","litton12","Jele para",0,600,0,"","","",""],
+        [78,"2026-03-01","Ratan","1879909446","ratan12","Majar gate",0,600,600,"Shohag","Cash","2026-11-11",""],
+        [79,"2026-03-01","Sattar","1815636863","sattar12","Godawon Bazar",0,600,600,"Shohag","Cash","2026-11-15",""],
+        [80,"2026-03-01","Jabbar","1822976054","jabbar12","Godawon Bazar",0,600,600,"Shohag","bKash","2026-11-06",""],
+        [81,"2026-03-01","Khalek","1840310946","khalek12","Jele para",0,600,600,"Shohag","Cash","2026-11-10",""],
+        [82,"2026-03-01","Malek","1837357882","malek12","Majar gate",0,600,0,"","","",""],
+        [83,"2026-03-01","Shohag (Self)","1335359787","shohag_admin","Godawon Bazar",0,0,0,"Shohag","Free","","Partner Line"],
+        [84,"2026-03-01","Hossain (Self)","1828447120","hossain_admin","Godawon Bazar",0,0,0,"Hossain","Free","","Partner Line"],
+        [85,"2026-03-01","Masjid Line","0000000000","masjid_free","Godawon Bazar",0,0,0,"Shohag","Free","","Free Line"]
+      ];
+
+      // 20 Customers from B Block (NOV 2026 NETWORK@HOME.xlsx)
+      const bBlockRaw = [
+        [1,"2026-03-01","Hossain","1857072711","hossain21","B Block",0,1000,1000,"Hossain","Cash","2026-11-05",""],
+        [2,"2026-03-01","Sumon","1851042159","sumon121","B Block",0,600,600,"Hossain","Cash","2026-11-06",""],
+        [3,"2026-03-01","Sajjad","1824910190","sajjad12","B Block",0,600,600,"Hossain","bKash","2026-11-10",""],
+        [4,"2026-03-01","Rashed","1845692623","rashed121","B Block",0,600,0,"","","",""],
+        [5,"2026-03-01","Tanvir","1829276105","tanvir12","B Block",0,600,600,"Hossain","Cash","2026-11-11",""],
+        [6,"2026-03-01","Sabbir","1885059217","sabbir12","B Block",0,600,600,"Hossain","Cash","2026-11-12",""],
+        [7,"2026-03-01","Mehedi","1836776105","mehedi12","B Block",0,600,600,"Hossain","Cash","2026-11-14",""],
+        [8,"2026-03-01","Nayeem","1876216521","nayeem12","B Block",0,600,0,"","","",""],
+        [9,"2026-03-01","Asif","1836415451","asif12","B Block",0,600,600,"Hossain","Cash","2026-11-15",""],
+        [10,"2026-03-01","Fahim","1849983804","fahim12","B Block",0,600,600,"Hossain","bKash","2026-11-05",""],
+        [11,"2026-03-01","Rafi","1882405609","rafi12","B Block",0,600,600,"Hossain","Cash","2026-11-06",""],
+        [12,"2026-03-01","Shuvo","1857511424","shuvo12","B Block",0,600,0,"","","",""],
+        [13,"2026-03-01","Tuhin","1879909446","tuhin12","B Block",0,600,600,"Hossain","Cash","2026-11-10",""],
+        [14,"2026-03-01","Riyad","1815636863","riyad121","B Block",0,600,600,"Hossain","Cash","2026-11-11",""],
+        [15,"2026-03-01","Jony","1822976054","jony12","B Block",0,600,600,"Hossain","Cash","2026-11-12",""],
+        [16,"2026-03-01","Rony","1840310946","rony121","B Block",0,600,0,"","","",""],
+        [17,"2026-03-01","Imran","1837357882","imran12","B Block",0,600,600,"Hossain","Cash","2026-11-14",""],
+        [18,"2026-03-01","Nadim","1859891668","nadim12","B Block",0,600,600,"Hossain","Cash","2026-11-15",""],
+        [19,"2026-03-01","Emon","1842316700","emon121","B Block",0,600,300,"Hossain","Cash","2026-11-15","Partial paid"],
+        [20,"2026-03-01","B Block Free","0000000000","bblock_free","B Block",0,0,0,"Hossain","Free","","Free Line"]
+      ];
+
+      const mapCustomer = (site, row) => ({
+        uid: `${site === 'Godawon Bazar' ? 'GB' : 'BB'}-${row[0]}`,
+        id: row[0],
+        site: site,
+        connDate: row[1],
+        name: row[2],
+        phone: row[3],
+        username: row[4],
+        address: row[5],
+        prevDue: Number(row[6]),
+        monthlyBill: Number(row[7]),
+        paid: Number(row[8]),
+        collector: row[9] || '',
+        method: row[10] || '',
+        payDate: row[11] || '',
+        remarks: row[12] || ''
+      });
+
+      const novCustomers = [
+        ...godawonRaw.map(r => mapCustomer('Godawon Bazar', r)),
+        ...bBlockRaw.map(r => mapCustomer('B Block', r))
+      ];
+
+      // Nov 2026 Expenses from NOV 2026 NETWORK@HOME.xlsx
+      const novExpenses = [
+        { id: 1, date: '2026-11-05', category: 'Internet Bandwidth', desc: 'CHITTAGONG ONLINE LIMITED (Bandwidth Bill)', amount: 11000, by: 'Shohag' },
+        { id: 2, date: '2026-11-06', category: 'Technician / Maintenance', desc: 'Line Maintenance & Splice Work', amount: 1200, by: 'Shohag' },
+        { id: 3, date: '2026-11-08', category: 'Food & Transport', desc: 'Technician Nasta & Rickshaw Fare', amount: 450, by: 'Shohag' },
+        { id: 4, date: '2026-11-10', category: 'Electricity & Rent', desc: 'POP / Router Box Electricity Bill', amount: 800, by: 'Hossain' },
+        { id: 5, date: '2026-11-12', category: 'Equipment & Cable', desc: 'Patch Cord & Cable Tie', amount: 650, by: 'Shohag' },
+        { id: 6, date: '2026-11-13', category: 'Food & Transport', desc: 'Field Collection Transport & Tea', amount: 320, by: 'Hossain' },
+        { id: 7, date: '2026-11-14', category: 'Technician / Maintenance', desc: 'B Block Fiber Repair Helper', amount: 700, by: 'Hossain' },
+        { id: 8, date: '2026-11-15', category: 'Other Expense', desc: 'Receipt Book & Stationary', amount: 300, by: 'Shohag' },
+        { id: 9, date: '2026-11-16', category: 'Food & Transport', desc: 'Evening Nasta for Maintenance Team', amount: 350, by: 'Shohag' },
+        { id: 10, date: '2026-11-18', category: 'Other Expense', desc: 'Mobile Recharge for ISP Support', amount: 250, by: 'Hossain' }
+      ];
+
+      // 12 Stock Items from STOCK.xlsx
+      const stockItems = [
+        { code: 'ONU-101', name: 'XPON / EPON ONU Router', opening: 10, inQty: 15, outQty: 18, reorder: 5, unitPrice: 1150 },
+        { code: 'FIB-4C', name: '4-Core Optical Fiber (Meter)', opening: 500, inQty: 1000, outQty: 950, reorder: 300, unitPrice: 12 },
+        { code: 'FIB-2C', name: '2-Core Drop Fiber (Meter)', opening: 400, inQty: 500, outQty: 900, reorder: 300, unitPrice: 8 },
+        { code: 'PC-SC-APC', name: 'Patch Cord SC/APC - SC/UPC', opening: 20, inQty: 30, outQty: 36, reorder: 10, unitPrice: 85 },
+        { code: 'SPL-1:2', name: 'PLC Splitter 1:2', opening: 5, inQty: 5, outQty: 8, reorder: 3, unitPrice: 220 },
+        { code: 'SPL-1:4', name: 'PLC Splitter 1:4', opening: 4, inQty: 4, outQty: 8, reorder: 3, unitPrice: 320 },
+        { code: 'SPL-1:8', name: 'PLC Splitter 1:8', opening: 4, inQty: 6, outQty: 8, reorder: 3, unitPrice: 480 },
+        { code: 'SPL-1:16', name: 'PLC Splitter 1:16', opening: 2, inQty: 3, outQty: 4, reorder: 2, unitPrice: 850 },
+        { code: 'TJ-BOX 1', name: 'Fiber TJ Box (Small 2-Way)', opening: 10, inQty: 15, outQty: 17, reorder: 5, unitPrice: 140 },
+        { code: 'TJ-BOX 2', name: 'Fiber TJ Box (Medium 4-Way)', opening: 6, inQty: 5, outQty: 9, reorder: 3, unitPrice: 260 },
+        { code: 'CBL-TIE', name: 'Nylon Cable Tie (Packet)', opening: 8, inQty: 10, outQty: 11, reorder: 4, unitPrice: 120 },
+        { code: 'MC-100', name: 'Media Converter Pair', opening: 4, inQty: 4, outQty: 5, reorder: 2, unitPrice: 1450 }
+      ];
+
+      // Stock Logs from STOCK.xlsx
+      const stockLogs = [
+        { date: '2026-11-15', code: 'FIB-4C', name: '4-Core Optical Fiber (Meter)', type: 'IN', qty: 375, note: '4F Optical Fiber Purchase (৳4,500)' },
+        { date: '2026-11-14', code: 'ONU-101', name: 'XPON / EPON ONU Router', type: 'OUT', qty: 2, note: 'New Connection Godawon Bazar' },
+        { date: '2026-11-12', code: 'PC-SC-APC', name: 'Patch Cord SC/APC - SC/UPC', type: 'OUT', qty: 4, note: 'B Block Maintenance' },
+        { date: '2026-11-10', code: 'SPL-1:8', name: 'PLC Splitter 1:8', type: 'OUT', qty: 1, note: 'Majar Gate Sub-box' },
+        { date: '2026-11-08', code: 'TJ-BOX 1', name: 'Fiber TJ Box (Small 2-Way)', type: 'OUT', qty: 3, note: 'Jele Para Line Repair' }
+      ];
+
+      // Capital Transactions from CAPITAL NETWORK@HOME .xlsx
+      const capitalLogs = [
+        { id: 1, date: '2026-11-06', partner: 'Shohag', type: 'Equipment/Stock', amount: 4500, note: '4F OPTICAL FIBER Purchase' },
+        { id: 2, date: '2026-11-12', partner: 'Shohag', type: 'Equipment/Stock', amount: 870, note: '4F OPTICAL FIBER & Connectors' },
+        { id: 3, date: '2026-11-15', partner: 'Hossain', type: 'Cash Transfer', amount: 3000, note: 'B Block Collection Handover to Shohag' }
+      ];
+
+      return {
+        activeMonth: 'NOV 2026',
+        months: {
+          'NOV 2026': {
+            customers: novCustomers,
+            expenses: novExpenses
+          }
+        },
+        stockItems,
+        stockLogs,
+        capital: {
+          preNovOpeningEach: 269760, // Hossain 2,69,760 + Shohag 2,69,760 = 5,39,520
+          logs: capitalLogs
+        }
+      };
+    }
+
+    // ==================== STATE MANAGEMENT ====================
+    const STORAGE_KEY = 'home_and_network_isp_v1';
+    const FIREBASE_CFG_KEY = 'home_and_network_firebase_cfg_v1';
+    const MONTH_NAMES = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+    let cloudDb = null;
+    let cloudDocRef = null;
+    let isRemoteUpdating = false;
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          appState = JSON.parse(saved);
+        } else {
+          appState = getInitialSeedData();
+          saveState();
+        }
+      } catch (e) {
+        appState = getInitialSeedData();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Storage error', e);
+      }
+      if (!isRemoteUpdating && cloudDocRef && typeof cloudDocRef.set === 'function') {
+        cloudDocRef.set({
+          state: appState,
+          updatedBy: currentUser || 'System',
+          updatedAt: new Date().toISOString()
+        }, { merge: true }).catch(err => {
+          console.error('Cloud sync error:', err);
+          showToast('ক্লাউডে সেভ করতে সমস্যা হয়েছে!', 'error');
+        });
+      }
+    }
+
+    // ==================== CLOUD SYNC & JSON BACKUP ====================
+    function updateCloudIndicator(isConnected) {
+      const dot = document.getElementById('cloud-status-dot');
+      const label = document.getElementById('cloud-mode-label');
+      if (dot) {
+        dot.className = `w-2 h-2 rounded-full ${isConnected ? 'bg-emerald-300' : 'bg-amber-300'}`;
+      }
+      if (label) {
+        label.textContent = isConnected
+          ? 'Current Mode: Firebase Cloud Live Sync (Active)'
+          : 'Current Mode: Local Browser Storage';
+      }
+    }
+
+    function openCloudModal() {
+      const savedCfg = localStorage.getItem(FIREBASE_CFG_KEY);
+      if (savedCfg) {
+        document.getElementById('firebase-config-input').value = savedCfg;
+      }
+      updateCloudIndicator(Boolean(cloudDocRef));
+      document.getElementById('cloud-modal').classList.remove('hidden');
+    }
+
+    function closeCloudModal() {
+      document.getElementById('cloud-modal').classList.add('hidden');
+    }
+
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) {
+          resolve();
+          return;
+        }
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    async function initFirebaseFromConfig(rawJson, showNotice = false) {
+      try {
+        const cfg = JSON.parse(rawJson);
+        if (!cfg.projectId || !cfg.apiKey) {
+          throw new Error('Missing projectId or apiKey');
+        }
+        await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+        await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
+
+        if (!window.firebase.apps.length) {
+          window.firebase.initializeApp(cfg);
+        }
+        cloudDb = window.firebase.firestore();
+        cloudDocRef = cloudDb.collection('home_and_network_portal').doc('main_state');
+
+        cloudDocRef.onSnapshot(docSnap => {
+          if (docSnap.exists) {
+            const remoteData = docSnap.data();
+            if (remoteData && remoteData.state) {
+              isRemoteUpdating = true;
+              appState = remoteData.state;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+              if (currentUser) refreshAllUI();
+              isRemoteUpdating = false;
+            }
+          } else {
+            saveState();
+          }
+        }, err => {
+          console.error('Snapshot listener error:', err);
+        });
+
+        localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg, null, 2));
+        updateCloudIndicator(true);
+        if (showNotice) showToast('Firebase Cloud Live Sync চালু হয়েছে!', 'success');
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        updateCloudIndicator(false);
+        if (showNotice) showToast('Firebase Config সঠিক নয় বা লোড করা যায়নি!', 'error');
+      }
+    }
+
+    async function connectFirebaseCloud() {
+      const raw = document.getElementById('firebase-config-input').value.trim();
+      if (!raw) {
+        showToast('আগে Firebase Config JSON পেস্ট করুন!', 'error');
+        return;
+      }
+      await initFirebaseFromConfig(raw, true);
+    }
+
+    function disconnectFirebaseCloud() {
+      localStorage.removeItem(FIREBASE_CFG_KEY);
+      cloudDb = null;
+      cloudDocRef = null;
+      updateCloudIndicator(false);
+      showToast('Local Browser Storage মোডে ফিরে আসা হয়েছে।', 'info');
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `HOME_AND_NETWORK_BACKUP_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON ব্যাকআপ ফাইল ডাউনলোড হয়েছে!', 'success');
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.months || !parsed.stockItems || !parsed.capital) {
+            throw new Error('Invalid backup structure');
+          }
+          appState = parsed;
+          saveState();
+          refreshAllUI();
+          closeCloudModal();
+          showToast('JSON ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!', 'success');
+        } catch (err) {
+          showToast('সঠিক ব্যাকআপ JSON ফাইল নয়!', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      appState = getInitialSeedData();
+      saveState();
+      refreshAllUI();
+      showToast('সব ডেটা আসল এক্সেল ফাইলের অবস্থায় রিসেট করা হয়েছে!', 'info');
+    }
+
+    // ==================== AUTH / LOGIN ====================
+    function quickLogin(user) {
+      currentUser = user;
+      enterApp();
+    }
+
+    function handleCustomLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('login-user-select').value;
+      const pin = document.getElementById('login-pin').value.trim();
+      if (pin !== '1234' && pin !== '') {
+        showToast('ভুল PIN! ডেমো PIN হলো 1234', 'error');
+        return;
+      }
+      currentUser = user;
+      enterApp();
+    }
+
+    function enterApp() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('header-user-name').textContent = currentUser;
+
+      // Default dates
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('exp-date').value = today;
+      document.getElementById('cap-date').value = today;
+
+      if (currentUser === 'Shohag' || currentUser === 'Hossain') {
+        document.getElementById('exp-by').value = currentUser;
+        document.getElementById('cap-partner').value = currentUser;
+      }
+
+      refreshAllUI();
+      switchTab('dashboard');
+      showToast(`স্বাগতম, ${currentUser}! প্রাইভেট পোর্টাল চালু হয়েছে।`, 'success');
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    // ==================== HELPERS & CALCULATIONS ====================
+    function formatBDT(num) {
+      const val = Number(num) || 0;
+      return '৳' + val.toLocaleString('en-IN');
+    }
+
+    function getCustomerComputed(c) {
+      const totalBill = (Number(c.prevDue) || 0) + (Number(c.monthlyBill) || 0);
+      const paid = Number(c.paid) || 0;
+      const currentDue = Math.max(0, totalBill - paid);
+      let status = 'Unpaid';
+      if (totalBill === 0 || currentDue === 0) {
+        status = 'Paid';
+      } else if (paid > 0 && currentDue > 0) {
+        status = 'Partial';
+      }
+      return { ...c, totalBill, paid, currentDue, status };
+    }
+
+    function getNextMonthLabel(monthStr) {
+      const [mStr, yStr] = monthStr.split(' ');
+      let mIdx = MONTH_NAMES.indexOf(mStr);
+      let year = parseInt(yStr, 10);
+      if (mIdx === -1) return 'DEC 2026';
+      mIdx += 1;
+      if (mIdx >= 12) {
+        mIdx = 0;
+        year += 1;
+      }
+      return `${MONTH_NAMES[mIdx]} ${year}`;
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-700 text-white',
+        error: 'bg-rose-700 text-white',
+        info: 'bg-slate-900 text-white'
+      };
+      el.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition transform translate-y-0`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    // ==================== MONTH SWITCHER & OPEN NEXT MONTH ====================
+    function renderMonthDropdown() {
+      const sel = document.getElementById('month-selector');
+      const monthKeys = Object.keys(appState.months);
+      sel.innerHTML = monthKeys.map(m => `<option value="${m}" ${m === appState.activeMonth ? 'selected' : ''}>${m}</option>`).join('');
+
+      const latestMonth = monthKeys[monthKeys.length - 1];
+      const nextM = getNextMonthLabel(latestMonth);
+      document.getElementById('next-month-badge').textContent = nextM;
+    }
+
+    function switchMonth(monthKey) {
+      if (!appState.months[monthKey]) return;
+      appState.activeMonth = monthKey;
+      saveState();
+      refreshAllUI();
+      showToast(`${monthKey} মাসের হিসাব লোড হয়েছে।`, 'info');
+    }
+
+    function openNewMonthModal() {
+      const monthKeys = Object.keys(appState.months);
+      const latestMonth = monthKeys[monthKeys.length - 1];
+      const nextM = getNextMonthLabel(latestMonth);
+
+      document.getElementById('nm-current-label').textContent = latestMonth;
+      document.getElementById('nm-target-label').textContent = nextM;
+      document.getElementById('new-month-modal').classList.remove('hidden');
+    }
+
+    function closeNewMonthModal() {
+      document.getElementById('new-month-modal').classList.add('hidden');
+    }
+
+    function confirmOpenNextMonth() {
+      const monthKeys = Object.keys(appState.months);
+      const latestMonth = monthKeys[monthKeys.length - 1];
+      const nextM = getNextMonthLabel(latestMonth);
+
+      const prevCustomers = appState.months[latestMonth].customers;
+      const newCustomers = prevCustomers.map(c => {
+        const comp = getCustomerComputed(c);
+        return {
+          ...c,
+          prevDue: comp.currentDue, // Auto carry-forward due!
+          paid: 0,
+          collector: '',
+          method: comp.monthlyBill === 0 ? 'Free' : '',
+          payDate: '',
+          remarks: comp.currentDue > 0 ? `${latestMonth} Due Carried` : ''
+        };
+      });
+
+      appState.months[nextM] = {
+        customers: newCustomers,
+        expenses: []
+      };
+      appState.activeMonth = nextM;
+      saveState();
+      closeNewMonthModal();
+      refreshAllUI();
+      showToast(`সফলভাবে ${nextM} চালু হয়েছে! পূর্বের বকেয়া অটোমেটিক যুক্ত হয়েছে।`, 'success');
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'text-white', 'shadow');
+        btn.classList.add('text-slate-300', 'hover:bg-slate-700/70', 'hover:text-white');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-700/70', 'hover:text-white');
+        activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow');
+      }
+
+      if (tabId === 'receipt') {
+        populateReceiptCustomers();
+      }
+    }
+
+    // ==================== RENDER TAB 1: DASHBOARD ====================
+    function renderDashboard() {
+      const mKey = appState.activeMonth;
+      const mData = appState.months[mKey];
+      const customers = mData.customers.map(getCustomerComputed);
+      const expenses = mData.expenses;
+
+      document.getElementById('dash-month-title').textContent = mKey;
+
+      const totalBill = customers.reduce((s, c) => s + c.totalBill, 0);
+      const totalPaid = customers.reduce((s, c) => s + c.paid, 0);
+      const totalDue = customers.reduce((s, c) => s + c.currentDue, 0);
+      const dueCount = customers.filter(c => c.currentDue > 0).length;
+      const totalExpense = expenses.reduce((s, e) => s + Number(e.amount), 0);
+      const netProfit = totalPaid - totalExpense;
+      const rate = totalBill > 0 ? Math.round((totalPaid / totalBill) * 100) : 0;
+
+      document.getElementById('kpi-total-bill').textContent = formatBDT(totalBill);
+      document.getElementById('kpi-customer-count').textContent = `মোট কাস্টমার: ${customers.length} জন`;
+      document.getElementById('kpi-total-paid').textContent = formatBDT(totalPaid);
+      document.getElementById('kpi-collection-rate').textContent = `কালেকশন রেট: ${rate}%`;
+      document.getElementById('kpi-total-due').textContent = formatBDT(totalDue);
+      document.getElementById('kpi-due-count').textContent = `বকেয়া কাস্টমার: ${dueCount} জন`;
+      document.getElementById('kpi-net-profit').textContent = formatBDT(netProfit);
+      document.getElementById('kpi-expense-summary').textContent = `মোট খরচ: ${formatBDT(totalExpense)}`;
+
+      // Site Breakdown Cards
+      const sites = ['Godawon Bazar', 'B Block'];
+      const siteContainer = document.getElementById('site-breakdown-cards');
+      siteContainer.innerHTML = sites.map(site => {
+        const sc = customers.filter(c => c.site === site);
+        const sBill = sc.reduce((s, c) => s + c.totalBill, 0);
+        const sPaid = sc.reduce((s, c) => s + c.paid, 0);
+        const sDue = sc.reduce((s, c) => s + c.currentDue, 0);
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-800">${site}</span>
+              <span class="text-xs bg-white border border-slate-200 px-2 py-0.5 rounded-full text-slate-600 font-medium">${sc.length} জন কাস্টমার</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs tabular-nums pt-1">
+              <div>
+                <div class="text-slate-400">মোট বিল</div>
+                <div class="font-bold text-slate-800">${formatBDT(sBill)}</div>
+              </div>
+              <div>
+                <div class="text-emerald-600">আদায় (Paid)</div>
+                <div class="font-bold text-emerald-700">${formatBDT(sPaid)}</div>
+              </div>
+              <div>
+                <div class="text-rose-600">বকেয়া (Due)</div>
+                <div class="font-bold text-rose-700">${formatBDT(sDue)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Collector Cash Tracker (Shohag & Hossain)
+      const collectors = ['Shohag', 'Hossain'];
+      const colTbody = document.getElementById('collector-summary-tbody');
+      let sumGB = 0, sumBB = 0, sumCol = 0, sumExp = 0, sumRes = 0;
+
+      const rowsHtml = collectors.map(col => {
+        const gbCash = customers.filter(c => c.site === 'Godawon Bazar' && c.collector === col).reduce((s, c) => s + c.paid, 0);
+        const bbCash = customers.filter(c => c.site === 'B Block' && c.collector === col).reduce((s, c) => s + c.paid, 0);
+        const colTotal = gbCash + bbCash;
+        const expPaid = expenses.filter(e => e.by === col).reduce((s, e) => s + Number(e.amount), 0);
+        const reserve = colTotal - expPaid;
+
+        sumGB += gbCash; sumBB += bbCash; sumCol += colTotal; sumExp += expPaid; sumRes += reserve;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-3 font-bold text-slate-900">${col}</td>
+            <td class="py-3 px-3 text-right">${formatBDT(gbCash)}</td>
+            <td class="py-3 px-3 text-right">${formatBDT(bbCash)}</td>
+            <td class="py-3 px-3 text-right font-semibold text-emerald-700">${formatBDT(colTotal)}</td>
+            <td class="py-3 px-3 text-right text-rose-600">-${formatBDT(expPaid)}</td>
+            <td class="py-3 px-3 text-right font-extrabold ${reserve >= 0 ? 'text-blue-700' : 'text-rose-700'}">${formatBDT(reserve)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      colTbody.innerHTML = rowsHtml + `
+        <tr class="bg-slate-100 font-extrabold text-slate-900 border-t-2 border-slate-300">
+          <td class="py-2.5 px-3">মোট (Total)</td>
+          <td class="py-2.5 px-3 text-right">${formatBDT(sumGB)}</td>
+          <td class="py-2.5 px-3 text-right">${formatBDT(sumBB)}</td>
+          <td class="py-2.5 px-3 text-right text-emerald-700">${formatBDT(sumCol)}</td>
+          <td class="py-2.5 px-3 text-right text-rose-700">-${formatBDT(sumExp)}</td>
+          <td class="py-2.5 px-3 text-right text-blue-800">${formatBDT(sumRes)}</td>
+        </tr>
+      `;
+    }
+
+    // ==================== RENDER TAB 2: CUSTOMER BILLING ====================
+    function setBillingStatusFilter(st) {
+      billingStatusFilter = st;
+      document.querySelectorAll('.st-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-slate-900', 'text-white', 'border-slate-900');
+        btn.classList.add('bg-white', 'text-slate-600', 'border-slate-300');
+      });
+      const active = document.getElementById(`st-filter-${st}`);
+      if (active) {
+        active.classList.remove('bg-white', 'text-slate-600', 'border-slate-300');
+        active.classList.add('bg-slate-900', 'text-white', 'border-slate-900');
+      }
+      renderBillingTable();
+    }
+
+    function renderBillingTable() {
+      const mKey = appState.activeMonth;
+      document.getElementById('billing-month-label').textContent = mKey;
+
+      const query = (document.getElementById('billing-search').value || '').toLowerCase().trim();
+      const siteFilter = document.getElementById('billing-site-filter').value;
+
+      let list = appState.months[mKey].customers.map(getCustomerComputed);
+
+      if (siteFilter !== 'ALL') {
+        list = list.filter(c => c.site === siteFilter);
+      }
+      if (billingStatusFilter !== 'ALL') {
+        list = list.filter(c => c.status === billingStatusFilter);
+      }
+      if (query) {
+        list = list.filter(c =>
+          String(c.id).includes(query) ||
+          c.name.toLowerCase().includes(query) ||
+          c.username.toLowerCase().includes(query) ||
+          c.phone.toLowerCase().includes(query) ||
+          c.address.toLowerCase().includes(query)
+        );
+      }
+
+      const tbody = document.getElementById('billing-tbody');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-slate-400">কোনো কাস্টমার পাওয়া যায়নি।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(c => {
+        let badgeClass = 'bg-rose-100 text-rose-700 border-rose-200';
+        if (c.status === 'Paid') badgeClass = 'bg-emerald-100 text-emerald-700 border-emerald-200';
+        else if (c.status === 'Partial') badgeClass = 'bg-amber-100 text-amber-800 border-amber-200';
+
+        const siteShort = c.site === 'Godawon Bazar' ? 'Godawon' : 'B Block';
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="py-2.5 px-3">
+              <div class="font-bold text-slate-900">#${c.id}</div>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${siteShort}</span>
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="font-semibold text-slate-900">${c.name}</div>
+              <div class="text-xs text-slate-400">${c.address}</div>
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="text-xs font-medium text-slate-700">${c.phone}</div>
+              <div class="text-[11px] font-mono text-slate-400">${c.username}</div>
+            </td>
+            <td class="py-2.5 px-3 text-right text-slate-600">${formatBDT(c.prevDue)}</td>
+            <td class="py-2.5 px-3 text-right text-slate-700">${formatBDT(c.monthlyBill)}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-slate-900">${formatBDT(c.totalBill)}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-emerald-700">${formatBDT(c.paid)}</td>
+            <td class="py-2.5 px-3 text-right font-bold ${c.currentDue > 0 ? 'text-rose-600' : 'text-slate-400'}">${formatBDT(c.currentDue)}</td>
+            <td class="py-2.5 px-3 text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeClass}">${c.status}</span>
+            </td>
+            <td class="py-2.5 px-3 text-xs">
+              <div class="font-medium text-slate-700">${c.collector || '-'}</div>
+              <div class="text-slate-400">${c.method || ''} ${c.payDate ? '(' + c.payDate + ')' : ''}</div>
+            </td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
+              <button onclick="openPaymentModal('${c.uid}')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg transition">আপডেট</button>
+              <button onclick="openCustomerReceipt('${c.site}', '${c.uid}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition">রিসিট</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==================== PAYMENT UPDATE MODAL ====================
+    function openPaymentModal(uid) {
+      const mKey = appState.activeMonth;
+      const c = appState.months[mKey].customers.find(x => x.uid === uid);
+      if (!c) return;
+
+      document.getElementById('pm-cust-uid').value = c.uid;
+      document.getElementById('pm-cust-subtitle').textContent = `${c.name} (${c.site} — ID #${c.id})`;
+      document.getElementById('pm-prev-due').value = c.prevDue;
+      document.getElementById('pm-monthly-bill').value = c.monthlyBill;
+      // If unpaid, pre-fill full bill for fast 1-click collection
+      const fullTotal = (Number(c.prevDue) || 0) + (Number(c.monthlyBill) || 0);
+      document.getElementById('pm-paid').value = c.paid > 0 ? c.paid : fullTotal;
+      document.getElementById('pm-method').value = c.method || 'Cash';
+      document.getElementById('pm-collector').value = c.collector || (currentUser === 'Hossain' ? 'Hossain' : 'Shohag');
+      document.getElementById('pm-date').value = c.payDate || new Date().toISOString().split('T')[0];
+      document.getElementById('pm-remarks').value = c.remarks || '';
+
+      document.getElementById('payment-modal').classList.remove('hidden');
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal').classList.add('hidden');
+    }
+
+    function saveCustomerPayment(e) {
+      e.preventDefault();
+      const uid = document.getElementById('pm-cust-uid').value;
+      const mKey = appState.activeMonth;
+      const idx = appState.months[mKey].customers.findIndex(x => x.uid === uid);
+      if (idx === -1) return;
+
+      const cust = appState.months[mKey].customers[idx];
+      cust.prevDue = Number(document.getElementById('pm-prev-due').value) || 0;
+      cust.monthlyBill = Number(document.getElementById('pm-monthly-bill').value) || 0;
+      cust.paid = Number(document.getElementById('pm-paid').value) || 0;
+      cust.method = document.getElementById('pm-method').value;
+      cust.collector = document.getElementById('pm-collector').value;
+      cust.payDate = document.getElementById('pm-date').value;
+      cust.remarks = document.getElementById('pm-remarks').value;
+
+      saveState();
+      closePaymentModal();
+      refreshAllUI();
+      showToast(`${cust.name}-এর বিল সফলভাবে আপডেট হয়েছে!`, 'success');
+    }
+
+    // ==================== ADD NEW CUSTOMER MODAL ====================
+    function openAddCustomerModal() {
+      document.getElementById('add-cust-modal').classList.remove('hidden');
+    }
+
+    function closeAddCustomerModal() {
+      document.getElementById('add-cust-modal').classList.add('hidden');
+    }
+
+    function saveNewCustomer(e) {
+      e.preventDefault();
+      const site = document.getElementById('nc-site').value;
+      const mKey = appState.activeMonth;
+      const list = appState.months[mKey].customers;
+      const siteList = list.filter(c => c.site === site);
+      const nextId = siteList.length > 0 ? Math.max(...siteList.map(c => c.id)) + 1 : 1;
+
+      const newCust = {
+        uid: `${site === 'Godawon Bazar' ? 'GB' : 'BB'}-${nextId}`,
+        id: nextId,
+        site: site,
+        connDate: new Date().toISOString().split('T')[0],
+        name: document.getElementById('nc-name').value.trim(),
+        phone: document.getElementById('nc-phone').value.trim() || '01800000000',
+        username: document.getElementById('nc-username').value.trim() || `user${nextId}`,
+        address: document.getElementById('nc-address').value.trim(),
+        prevDue: 0,
+        monthlyBill: Number(document.getElementById('nc-bill').value) || 600,
+        paid: 0,
+        collector: '',
+        method: '',
+        payDate: '',
+        remarks: 'New Connection'
+      };
+
+      list.push(newCust);
+      saveState();
+      closeAddCustomerModal();
+      e.target.reset();
+      refreshAllUI();
+      showToast(`নতুন কাস্টমার ${newCust.name} (#${nextId}) যোগ করা হয়েছে!`, 'success');
+    }
+
+    // ==================== TAB 3: MONEY RECEIPT ====================
+    function openCustomerReceipt(site, uid) {
+      switchTab('receipt');
+      document.getElementById('receipt-site-select').value = site;
+      populateReceiptCustomers(uid);
+    }
+
+    function populateReceiptCustomers(preselectUid = null) {
+      const site = document.getElementById('receipt-site-select').value;
+      const mKey = appState.activeMonth;
+      const list = appState.months[mKey].customers.filter(c => c.site === site);
+      const sel = document.getElementById('receipt-customer-select');
+
+      sel.innerHTML = list.map(c => `<option value="${c.uid}" ${c.uid === preselectUid ? 'selected' : ''}>#${c.id} — ${c.name} (${c.phone})</option>`).join('');
+      renderReceiptPreview();
+    }
+
+    function renderReceiptPreview() {
+      const uid = document.getElementById('receipt-customer-select').value;
+      const mKey = appState.activeMonth;
+      const raw = appState.months[mKey].customers.find(c => c.uid === uid);
+      if (!raw) return;
+
+      const c = getCustomerComputed(raw);
+      document.getElementById('rcp-inv-no').textContent = `INV-${1000 + c.id}`;
+      document.getElementById('rcp-month').textContent = mKey;
+      document.getElementById('rcp-date').textContent = c.payDate || new Date().toISOString().split('T')[0];
+      document.getElementById('rcp-cust-id').textContent = `${c.id} (${c.site})`;
+      document.getElementById('rcp-name').textContent = c.name;
+      document.getElementById('rcp-contact').textContent = `${c.phone} | ${c.username}`;
+      document.getElementById('rcp-address').textContent = `${c.address}, ${c.site}`;
+      document.getElementById('rcp-prev-due').textContent = formatBDT(c.prevDue);
+      document.getElementById('rcp-curr-bill').textContent = formatBDT(c.monthlyBill);
+      document.getElementById('rcp-total-payable').textContent = formatBDT(c.totalBill);
+      document.getElementById('rcp-paid').textContent = formatBDT(c.paid);
+      document.getElementById('rcp-balance-due').textContent = formatBDT(c.currentDue);
+      document.getElementById('rcp-method').textContent = c.method || 'Cash';
+      document.getElementById('rcp-status').textContent = c.status;
+      document.getElementById('rcp-status').className = c.status === 'Paid' ? 'text-emerald-700' : 'text-rose-600';
+      document.getElementById('rcp-collector').textContent = c.collector || currentUser || 'Shohag';
+    }
+
+    function buildReceiptText() {
+      const inv = document.getElementById('rcp-inv-no').textContent;
+      const month = document.getElementById('rcp-month').textContent;
+      const date = document.getElementById('rcp-date').textContent;
+      const name = document.getElementById('rcp-name').textContent;
+      const contact = document.getElementById('rcp-contact').textContent;
+      const addr = document.getElementById('rcp-address').textContent;
+      const total = document.getElementById('rcp-total-payable').textContent;
+      const paid = document.getElementById('rcp-paid').textContent;
+      const due = document.getElementById('rcp-balance-due').textContent;
+      const method = document.getElementById('rcp-method').textContent;
+      const status = document.getElementById('rcp-status').textContent;
+      const collector = document.getElementById('rcp-collector').textContent;
+
+      return [
+        'HOME AND NETWORK - MONEY RECEIPT',
+        `Receipt No: ${inv} | Month: ${month} | Date: ${date}`,
+        `Customer: ${name} (${contact})`,
+        `Address: ${addr}`,
+        `Total Payable: ${total} | Paid: ${paid} | Due: ${due}`,
+        `Status: ${status} | Method: ${method} | Collected By: ${collector}`
+      ].join('\n');
+    }
+
+    function copyReceiptSummary() {
+      const text = buildReceiptText();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('মানি রিসিট সামারি কপি করা হয়েছে!', 'success');
+      } catch (e) {
+        showToast('কপি করা সম্ভব হয়নি।', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadReceiptText() {
+      const inv = document.getElementById('rcp-inv-no').textContent;
+      const blob = new Blob([buildReceiptText()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${inv}_Money_Receipt.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`${inv} রিসিট ডাউনলোড হয়েছে!`, 'success');
+    }
+
+      tbody.innerHTML = list.map(e => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 text-xs text-slate-500">${e.date}</td>
+          <td class="py-2.5 px-3 font-medium text-slate-800">${e.category}</td>
+          <td class="py-2.5 px-3 text-slate-600">${e.desc}</td>
+          <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-xs font-semibold">${e.by}</span></td>
+          <td class="py-2.5 px-3 text-right font-bold text-rose-600">${formatBDT(e.amount)}</td>
+          <td class="py-2.5 px-3 text-center">
+            <button onclick="deleteExpense(${e.id})" class="text-rose-500 hover:text-rose-700 font-bold px-2">&times;</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function addExpense(e) {
+      e.preventDefault();
+      const mKey = appState.activeMonth;
+      const list = appState.months[mKey].expenses;
+      const newExp = {
+        id: Date.now(),
+        date: document.getElementById('exp-date').value,
+        category: document.getElementById('exp-category').value,
+        desc: document.getElementById('exp-desc').value.trim(),
+        amount: Number(document.getElementById('exp-amount').value),
+        by: document.getElementById('exp-by').value
+      };
+      list.unshift(newExp);
+      saveState();
+      document.getElementById('exp-desc').value = '';
+      document.getElementById('exp-amount').value = '';
+      refreshAllUI();
+      showToast('নতুন খরচ সেভ হয়েছে!', 'success');
+    }
+
+    function deleteExpense(id) {
+      const mKey = appState.activeMonth;
+      appState.months[mKey].expenses = appState.months[mKey].expenses.filter(x => x.id !== id);
+      saveState();
+      refreshAllUI();
+      showToast('খরচ মুছে ফেলা হয়েছে।', 'info');
+    }
+
+    // ==================== TAB 5: STOCK INVENTORY ====================
+    function renderStock() {
+      const items = appState.stockItems;
+      const selectEl = document.getElementById('stk-item-select');
+      selectEl.innerHTML = items.map(it => `<option value="${it.code}">${it.code} — ${it.name}</option>`).join('');
+
+      let totalVal = 0;
+      let alertCount = 0;
+
+      const tbody = document.getElementById('stock-master-tbody');
+      tbody.innerHTML = items.map(it => {
+        const current = (Number(it.opening) + Number(it.inQty)) - Number(it.outQty);
+        const val = current * Number(it.unitPrice);
+        totalVal += val;
+
+        let statusText = 'Available';
+        let badge = 'bg-emerald-100 text-emerald-700 border-emerald-200';
+        if (current <= 0) {
+          statusText = 'Out of Stock';
+          badge = 'bg-rose-100 text-rose-700 border-rose-200';
+          alertCount++;
+        } else if (current <= it.reorder) {
+          statusText = 'Low Stock';
+          badge = 'bg-amber-100 text-amber-800 border-amber-200';
+          alertCount++;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-mono font-bold text-slate-700">${it.code}</td>
+            <td class="py-2.5 px-3 font-medium text-slate-900">${it.name}</td>
+            <td class="py-2.5 px-3 text-right text-slate-500">${it.opening}</td>
+            <td class="py-2.5 px-3 text-right text-emerald-700">+${it.inQty}</td>
+            <td class="py-2.5 px-3 text-right text-rose-600">-${it.outQty}</td>
+            <td class="py-2.5 px-3 text-right font-extrabold text-slate-900">${current}</td>
+            <td class="py-2.5 px-3 text-right text-slate-600">${formatBDT(it.unitPrice)}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-blue-700">${formatBDT(val)}</td>
+            <td class="py-2.5 px-3 text-center">
+              <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold border ${badge}">${statusText}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('stk-kpi-items').textContent = `${items.length} টি`;
+      document.getElementById('stk-kpi-value').textContent = formatBDT(totalVal);
+      document.getElementById('stk-kpi-alerts').textContent = `${alertCount} টি আইটেম`;
+
+      // Logs
+      const logTbody = document.getElementById('stock-log-tbody');
+      logTbody.innerHTML = appState.stockLogs.map(l => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 text-xs text-slate-500">${l.date}</td>
+          <td class="py-2.5 px-3 font-mono font-semibold text-slate-700">${l.code}</td>
+          <td class="py-2.5 px-3 font-medium text-slate-800">${l.name}</td>
+          <td class="py-2.5 px-3 text-center">
+            <span class="px-2 py-0.5 rounded text-xs font-bold ${l.type === 'IN' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${l.type}</span>
+          </td>
+          <td class="py-2.5 px-3 text-right font-bold">${l.qty}</td>
+          <td class="py-2.5 px-3 text-slate-600">${l.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    function addStockTransaction(e) {
+      e.preventDefault();
+      const code = document.getElementById('stk-item-select').value;
+      const type = document.getElementById('stk-type').value;
+      const qty = Number(document.getElementById('stk-qty').value);
+      const note = document.getElementById('stk-note').value.trim();
+
+      const item = appState.stockItems.find(x => x.code === code);
+      if (!item) return;
+
+      if (type === 'IN') item.inQty += qty;
+      else item.outQty += qty;
+
+      appState.stockLogs.unshift({
+        date: new Date().toISOString().split('T')[0],
+        code: item.code,
+        name: item.name,
+        type,
+        qty,
+        note: `${note} (by ${currentUser})`
+      });
+
+      saveState();
+      document.getElementById('stk-qty').value = '';
+      document.getElementById('stk-note').value = '';
+      renderStock();
+      showToast(`${item.name} স্টক আপডেট হয়েছে!`, 'success');
+    }
+
+    // ==================== TAB 6: PARTNER CAPITAL ACCOUNT ====================
+    function renderCapital() {
+      const openingEach = appState.capital.preNovOpeningEach; // 2,69,760
+      const logs = appState.capital.logs;
+
+      // Calculate cumulative net profit across all tracked months (Nov 2026+)
+      let totalNetProfitAllMonths = 0;
+      let totalCollectionsByPartner = { Hossain: 0, Shohag: 0 };
+      let totalExpensesByPartner = { Hossain: 0, Shohag: 0 };
+
+      Object.values(appState.months).forEach(m => {
+        const paid = m.customers.reduce((s, c) => s + (Number(c.paid) || 0), 0);
+        const exp = m.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        totalNetProfitAllMonths += (paid - exp);
+
+        m.customers.forEach(c => {
+          if (c.collector === 'Hossain' || c.collector === 'Shohag') {
+            totalCollectionsByPartner[c.collector] += (Number(c.paid) || 0);
+          }
+        });
+        m.expenses.forEach(e => {
+          if (e.by === 'Hossain' || e.by === 'Shohag') {
+            totalExpensesByPartner[e.by] += (Number(e.amount) || 0);
+          }
+        });
+      });
+
+      const profitShareEach = Math.round(totalNetProfitAllMonths / 2);
+      const partners = ['Hossain', 'Shohag'];
+
+      const capTbody = document.getElementById('partner-cap-tbody');
+      const cashTbody = document.getElementById('partner-cash-tbody');
+
+      let capRows = '';
+      let cashRows = '';
+
+      partners.forEach(p => {
+        const newCapIn = logs.filter(l => l.type === 'Capital In' && (l.partner === p || l.partner === 'Both (50/50)'))
+          .reduce((s, l) => s + (l.partner === 'Both (50/50)' ? l.amount / 2 : l.amount), 0);
+
+        const withdrawn = logs.filter(l => l.type === 'Profit Withdrawal' && (l.partner === p || l.partner === 'Both (50/50)'))
+          .reduce((s, l) => s + (l.partner === 'Both (50/50)' ? l.amount / 2 : l.amount), 0);
+
+        const closingCap = openingEach + newCapIn + profitShareEach - withdrawn;
+
+        capRows += `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-2.5 font-bold text-slate-900">${p}</td>
+            <td class="py-2.5 px-2.5 text-right">${formatBDT(openingEach)}</td>
+            <td class="py-2.5 px-2.5 text-right text-emerald-700">+${formatBDT(newCapIn)}</td>
+            <td class="py-2.5 px-2.5 text-right text-blue-700">+${formatBDT(profitShareEach)}</td>
+            <td class="py-2.5 px-2.5 text-right text-rose-600">-${formatBDT(withdrawn)}</td>
+            <td class="py-2.5 px-2.5 text-right font-extrabold text-slate-900">${formatBDT(closingCap)}</td>
+          </tr>
+        `;
+
+        // Cash Position
+        const billPlusCapIn = totalCollectionsByPartner[p] + newCapIn;
+        // Transfer: if Hossain sends Cash Transfer, Hossain -amount, Shohag +amount (and vice versa)
+        let transferNet = 0;
+        logs.filter(l => l.type === 'Cash Transfer').forEach(l => {
+          if (l.partner === p) transferNet -= Number(l.amount);
+          else if (l.partner !== 'Both (50/50)') transferNet += Number(l.amount);
+        });
+
+        const equipPurchased = logs.filter(l => l.type === 'Equipment/Stock' && l.partner === p)
+          .reduce((s, l) => s + Number(l.amount), 0);
+        const equipPlusExp = equipPurchased + totalExpensesByPartner[p];
+        const netCashHeld = billPlusCapIn + transferNet - equipPlusExp - withdrawn;
+
+        cashRows += `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-2.5 font-bold text-slate-900">${p}</td>
+            <td class="py-2.5 px-2.5 text-right text-emerald-700">${formatBDT(billPlusCapIn)}</td>
+            <td class="py-2.5 px-2.5 text-right ${transferNet >= 0 ? 'text-blue-600' : 'text-amber-700'}">${transferNet >= 0 ? '+' : ''}${formatBDT(transferNet)}</td>
+            <td class="py-2.5 px-2.5 text-right text-rose-600">-${formatBDT(equipPlusExp)}</td>
+            <td class="py-2.5 px-2.5 text-right text-rose-600">-${formatBDT(withdrawn)}</td>
+            <td class="py-2.5 px-2.5 text-right font-extrabold text-blue-800">${formatBDT(netCashHeld)}</td>
+          </tr>
+        `;
+      });
+
+      capTbody.innerHTML = capRows;
+      cashTbody.innerHTML = cashRows;
+
+      // Capital Transaction Logs
+      const logTbody = document.getElementById('capital-log-tbody');
+      logTbody.innerHTML = logs.map(l => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 text-xs text-slate-500">${l.date}</td>
+          <td class="py-2.5 px-3 font-bold text-slate-800">${l.partner}</td>
+          <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-xs font-semibold">${l.type}</span></td>
+          <td class="py-2.5 px-3 text-right font-bold text-slate-900">${formatBDT(l.amount)}</td>
+          <td class="py-2.5 px-3 text-slate-600">${l.note}</td>
+        </tr>
+      `).join('');
+
+      // Monthly Summary Table across all months
+      const sumTbody = document.getElementById('monthly-summary-tbody');
+      const monthKeys = Object.keys(appState.months);
+      sumTbody.innerHTML = monthKeys.map(m => {
+        const comps = appState.months[m].customers.map(getCustomerComputed);
+        const mBill = comps.reduce((s, c) => s + c.totalBill, 0);
+        const mPaid = comps.reduce((s, c) => s + c.paid, 0);
+        const mDue = comps.reduce((s, c) => s + c.currentDue, 0);
+        const mExp = appState.months[m].expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const mNet = mPaid - mExp;
+        const mShare = Math.round(mNet / 2);
+
+        return `
+          <tr class="hover:bg-slate-50 ${m === appState.activeMonth ? 'bg-blue-50/50' : ''}">
+            <td class="py-2.5 px-3 font-bold text-slate-900">${m}</td>
+            <td class="py-2.5 px-3 text-right">${formatBDT(mBill)}</td>
+            <td class="py-2.5 px-3 text-right font-semibold text-emerald-700">${formatBDT(mPaid)}</td>
+            <td class="py-2.5 px-3 text-right font-semibold text-rose-600">${formatBDT(mDue)}</td>
+            <td class="py-2.5 px-3 text-right text-rose-600">-${formatBDT(mExp)}</td>
+            <td class="py-2.5 px-3 text-right font-bold ${mNet >= 0 ? 'text-blue-700' : 'text-rose-700'}">${formatBDT(mNet)}</td>
+            <td class="py-2.5 px-3 text-right font-semibold text-slate-800">${formatBDT(mShare)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function addCapitalTransaction(e) {
+      e.preventDefault();
+      const newLog = {
+        id: Date.now(),
+        date: document.getElementById('cap-date').value,
+        partner: document.getElementById('cap-partner').value,
+        type: document.getElementById('cap-type').value,
+        amount: Number(document.getElementById('cap-amount').value),
+        note: document.getElementById('cap-note').value.trim()
+      };
+      appState.capital.logs.unshift(newLog);
+      saveState();
+      document.getElementById('cap-amount').value = '';
+      document.getElementById('cap-note').value = '';
+      renderCapital();
+      showToast('পার্টনার ক্যাপিটাল লেনদেন সেভ হয়েছে!', 'success');
+    }
+
+    // ==================== REFRESH ALL ====================
+    function refreshAllUI() {
+      renderMonthDropdown();
+      renderDashboard();
+      setBillingStatusFilter(billingStatusFilter);
+      renderExpenses();
+      renderStock();
+      renderCapital();
+      if (currentTab === 'receipt') populateReceiptCustomers();
+    }
+
+    window.onload = function () {
+      loadState();
+      const savedFirebaseCfg = localStorage.getItem(FIREBASE_CFG_KEY);
+      if (savedFirebaseCfg) {
+        initFirebaseFromConfig(savedFirebaseCfg, false);
+      }
+    };
+  </script>
+</body>
+</html>
